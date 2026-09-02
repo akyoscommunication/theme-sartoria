@@ -1,9 +1,9 @@
 {
-  "name": "akyos/theme-access-beaute-bien-etre",
+  "name": "akyos/theme-sartoria",
   "type": "wordpress-theme",
   "license": "MIT",
-  "description": "Thème parent Access access-beaute-bien-etre (Sage / Acorn / Vite)",
-  "homepage": "https://github.com/akyoscommunication/theme-access-beaute-bien-etre",
+  "description": "Thème parent Access Sartoria (Sage / Acorn / Vite)",
+  "homepage": "https://github.com/akyoscommunication/theme-sartoria",
   "authors": [
     {
       "name": "Akyos Communication",
@@ -19,8 +19,8 @@
     "access"
   ],
   "support": {
-    "issues": "https://github.com/akyoscommunication/theme-access-beaute-bien-etre/issues",
-    "source": "https://github.com/akyoscommunication/theme-access-beaute-bien-etre"
+    "issues": "https://github.com/akyoscommunication/theme-sartoria/issues",
+    "source": "https://github.com/akyoscommunication/theme-sartoria"
   },
   "autoload": {
     "psr-4": {
