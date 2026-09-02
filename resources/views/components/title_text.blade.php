@@ -1,0 +1,14 @@
+  @if(isset($title) && $title['value'])
+    <x-title :tag="$title['tag']"
+             animation-mask
+    >
+      {!! $title['value'] !!}
+    </x-title>
+  @endif
+
+  @if(isset($description))
+    <div class="{{ $name }}__text"
+         animation-mask>
+      {!! $description !!}
+    </div>
+  @endif

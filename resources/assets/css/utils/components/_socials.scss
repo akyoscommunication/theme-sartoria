@@ -1,0 +1,16 @@
+.c-socials {
+  @include undoListStyles;
+  @include flex(row, nowrap, center, center);
+
+  gap: rem(14);
+
+  li {
+    .btn {
+      @include flex(row, nowrap, center, center);
+
+      width: rem(40);
+      height: rem(40);
+      border-radius: 50%;
+    }
+  }
+}

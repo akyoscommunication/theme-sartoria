@@ -1,0 +1,85 @@
+.single {
+
+  &-header {
+    position: relative;
+
+    .c-image {
+      img {
+        max-height: rem(500);
+      }
+    }
+
+    .container {
+      @include horizontalCenter();
+      bottom: 0;
+      position: absolute;
+      z-index: 2;
+
+      h1 {
+        text-align: center;
+        padding: rem(24);
+        font-family: $font-italic;
+        font-weight: normal;
+        background-color: color(background_body);
+      }
+    }
+  }
+
+  &-content {
+    padding-top: rem(64);
+
+    > .container > p {
+      @extend %fs-13;
+
+      padding-bottom: rem(50);
+    }
+
+    &__text, &__images {
+      padding-bottom: rem(64);
+    }
+
+    &__images {
+      @include flex(row, wrap, center, stretch);
+
+      gap: rem(20);
+
+      .c-image {
+        flex: 1;
+        max-height: rem(497);
+        min-width: rem(250);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &__other-posts {
+
+      padding-top: rem(64);
+
+      .other-posts__grid {
+        @include grid(4, 32);
+        @include gridMd(2, 32);
+        @include gridXs(1, 32);
+
+        padding: rem(40) 0;
+      }
+
+      .c-post {
+        margin-bottom: rem(20);
+
+        .c-image {
+          @include borderAccent('top-right', 90px)
+        }
+      }
+
+      .container > .btn {
+        margin: auto;
+      }
+    }
+  }
+
+}

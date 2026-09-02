@@ -1,0 +1,81 @@
+.s-hero {
+  position: relative;
+  z-index: 2;
+  min-height: rem(600);
+
+  @include lessThan($mobile) {
+    min-height: rem(300);
+  }
+
+  .container {
+    @include grid(12, 32);
+
+    padding-top: rem(24);
+    padding-bottom: rem(100);
+
+    @include lessThan($mobile) {
+      position: relative;
+      padding-top: rem(50);
+      padding-bottom: rem(50);
+      display: flex;
+    }
+
+    @include lessThan($mobileXs) {
+      min-height: rem(300);
+    }
+
+  }
+
+  &-content {
+    @include flex(column, nowrap, center, flex-start);
+
+    gap: rem(24);
+    grid-column: span 6;
+    padding-bottom: rem(80);
+
+    @include lessThan($tablet) {
+      padding-bottom: 0;
+    }
+
+    .c-title {
+      color: color(text-background_body);
+      width: 100%;
+    }
+  }
+
+  &-image {
+
+    grid-column: 8/13;
+
+    @include lessThan($mobile) {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: -1;
+      max-width: rem(250);
+      opacity: .3;
+    }
+
+    .c-image {
+      max-height: rem(600);
+    }
+  }
+
+}
+
+.s-hero + section:not(.s-text-image):not(.s-form) {
+  margin-top: rem(-220);
+  @include lessThan($tablet) {
+    margin-top: rem(-100);
+  }
+  @include lessThan($mobile) {
+    margin-top: rem(0);
+  }
+}
+
+.s-hero + section.s-text-image {
+  margin-top: rem(-100);
+  @include lessThan($mobile) {
+    margin-top: rem(0);
+  }
+}

@@ -1,0 +1,7 @@
+.s-archive {
+  color: color(light);
+
+  @include lessThan($mobileXs) {
+    padding-top: rem(40);
+  }
+}

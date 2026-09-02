@@ -1,0 +1,52 @@
+.s-numbers {
+  padding: clamp-calc(40px, 90px) 0;
+
+  &__text {
+    text-align: center;
+    margin-top: rem(30);
+  }
+
+  > .container {
+    > .c-title {
+      @extend %fs-33;
+
+      font-weight: 700;
+      width: fit-content;
+      margin: auto;
+    }
+  }
+
+  &-list {
+    @include flex(row, wrap, start, stretch);
+
+    margin-top: rem(32);
+    gap: rem(20);
+    color: color(text-primary);
+
+    &--center {
+      justify-content: center;
+    }
+
+    .c-number {
+      flex: 0 0 calc(33.333% - 20px);
+
+      @include lessThan($tablet) {
+        flex: 0 0 calc(50% - 20px);
+      }
+
+      &:nth-child(2n+1), &:nth-child(2n+3) {
+        @include borderAccent('top-right', 90px);
+      }
+    }
+
+    @include lessThan(tablet) {
+      flex-direction: column;
+    }
+
+  }
+
+  .btn {
+    margin-inline: auto;
+    margin-top: rem(32);
+  }
+}

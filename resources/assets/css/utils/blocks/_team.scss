@@ -1,0 +1,88 @@
+.s-team {
+
+  padding: 0 0 clamp-calc(40px, 90px) 0;
+
+  > .container {
+
+    .s-team {
+      &__text {
+        z-index: 1;
+        position: relative;
+        margin-top: rem(32);
+        text-align: center;
+      }
+
+      &-list {
+        position: relative;
+        z-index: 1;
+        margin-top: rem(48);
+
+        .c-card {
+          h3 {
+            @extend %fs-26;
+
+            font-weight: 700;
+          }
+
+          .c-image {
+            border-radius: rem(1000);
+            height: rem(440);
+          }
+
+          &-body__text {
+            @extend %fs-13;
+          }
+        }
+
+        &-wrapper {
+          @include flex(row, nowrap, center, center);
+
+          margin-top: rem(48);
+          grid-gap: rem(24);
+
+          .c-card {
+            .c-image {
+              max-width: 300px;
+              margin: auto;
+            }
+          }
+        }
+
+        .slider--team {
+
+          .swiper-buttons {
+            @include flex(row, nowrap, end, center);
+
+            gap: rem(32);
+            margin-top: rem(36);
+
+            .swiper-button-prev, .swiper-button-next {
+              position: initial;
+              width: initial;
+              height: initial;
+              margin-top: initial;
+
+              svg {
+                color: color(background_body);
+              }
+
+              &:after {
+                content: none;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .btn {
+      margin-top: rem(48);
+
+      &--absolute {
+        position: absolute;
+        bottom: 0;
+        z-index: 1;
+      }
+    }
+  }
+}

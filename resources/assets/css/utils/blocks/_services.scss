@@ -1,0 +1,42 @@
+.s-services {
+  padding: clamp-calc(40px, 146px) 0 clamp-calc(40px, 84px) 0;
+  position: relative;
+  z-index: 1;
+
+  > .container {
+    position: relative;
+
+    > .c-title {
+      @extend %fs-33;
+
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .s-services {
+
+      &-list {
+        position: relative;
+        z-index: 1;
+        margin-top: rem(48);
+
+        &-wrapper {
+          @include flex(row, nowrap, center, center);
+
+          margin-top: rem(48);
+          grid-gap: rem(24);
+        }
+      }
+    }
+
+    .btn {
+      margin-top: rem(48);
+
+      &--absolute {
+        position: absolute;
+        bottom: rem(-10);
+        z-index: 1;
+      }
+    }
+  }
+}

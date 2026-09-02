@@ -1,0 +1,83 @@
+.s-text-image-inline {
+
+  padding: clamp-calc(40px, 90px) 0;
+
+  &-row {
+    display: grid;
+    grid-template-areas: "left blank right";
+    align-items: center;
+    padding-top: rem(40);
+
+    @include lessThan($tablet) {
+      grid-template-areas: none;
+      grid-template-columns: 1fr !important;
+      grid-row-gap: rem(40);
+    }
+
+    &.default {
+      grid-template-columns: 7fr 1fr 4fr;
+    }
+
+    &.reverse {
+      grid-template-columns: 4fr 1fr 7fr;
+
+      .s-text-image-inline-wrapper--text {
+        grid-area: right;
+      }
+
+      .s-text-image-inline-wrapper--image {
+        grid-area: left;
+      }
+    }
+  }
+
+  &-wrapper {
+
+    &--image {
+      grid-area: right;
+      min-width: 0;
+
+      @include lessThan($tablet) {
+        grid-area: auto !important;
+      }
+      .c-image {
+        height: rem(552);
+        img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &--text {
+      @include flex(column, nowrap, start, start);
+
+      grid-area: left;
+
+      @include lessThan($tablet) {
+        grid-area: auto !important;
+      }
+
+      > * {
+        margin-bottom: rem(12);
+      }
+
+      h2,h3 {
+        margin-bottom: rem(24);
+      }
+
+      .btn {
+        margin-top: rem(24);
+      }
+
+      p a {
+        font-weight: bold;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+    }
+  }
+}

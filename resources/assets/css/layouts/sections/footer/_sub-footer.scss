@@ -1,0 +1,47 @@
+.sub-footer {
+  color: color(text-secondary);
+  background-color: color(secondary);
+  max-width: rem(633);
+  width: 100%;
+  margin: rem(100) auto auto auto;
+  padding: rem(80) rem(100);
+  position: relative;
+  mask-image: url($assets-path + '/images/background.svg');
+
+  @include lessThan(laptop) {
+    padding: rem(56) rem(60);
+
+    .c-title {
+      text-align: center;
+      margin: auto;
+    }
+
+    .btn {
+      margin-inline: auto;
+      margin-top: rem(20);
+    }
+  }
+
+  @include lessThan(mobileonly) {
+    padding: rem(32) rem(16);
+  }
+
+
+  &-inner {
+    @include flex(column, nowrap, center, center);
+
+    gap: rem(40);
+    padding-top: rem(50);
+  }
+
+  .c-title {
+    @extend %fs-33;
+
+    position: relative;
+    font-weight: 700;
+
+    &::after {
+      content: none;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+.c-number {
+  @include flex(column, nowrap, center, start);
+
+  background-color: color(primary);
+  gap: rem(28);
+  padding: rem(54) rem(21);
+  text-align: center;
+  border-radius: rem(25);
+
+  &__line {
+    height: rem(263);
+    width: rem(1);
+
+    &:last-child {
+      display: none;
+    }
+  }
+
+  &__title, &__text {
+    text-align: left;
+    color: color(light);
+  }
+
+  &__title {
+    @extend %fs-59;
+
+    font-weight: 400;
+    font-family: "Nohemi", sans-serif;
+    line-height: 1.4;
+  }
+}

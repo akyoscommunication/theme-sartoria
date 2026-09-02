@@ -1,0 +1,54 @@
+.c-pagination {
+
+  padding-top: rem(50);
+
+  .screen-reader-text {
+    display: none;
+  }
+
+  .nav-links {
+    @include flex(row, nowrap, center, center);
+
+    gap: rem(8);
+
+    .prev, .next {
+      color: color(background_body);
+      position: relative;
+
+      &:before {
+        content: url($assets-path + '/icons/arrow-slider-next.svg');
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: rem(24);
+        height: rem(24);
+        transition: all 0.3s $cubic-transition;
+      }
+    }
+
+    .prev {
+      &:before {
+        content: url($assets-path + '/icons/arrow-slider-prev.svg');
+      }
+    }
+
+    .page-numbers {
+      @include flex(row, nowrap, center, center);
+
+      width: rem(32);
+      height: rem(32);
+      transition: all 0.3s $cubic-transition;
+
+      &.current {
+        background-color: color(text-background_body);
+        color: color(secondary);
+      }
+
+      &:not(.current, .prev, .next):hover {
+        background-color: color(secondary);
+        color: color(text-secondary);
+      }
+    }
+  }
+}

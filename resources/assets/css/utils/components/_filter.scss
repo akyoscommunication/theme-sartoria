@@ -1,0 +1,54 @@
+.c-filter {
+  &-buttons {
+    @include flex(row, nowrap, center, center);
+
+    gap: rem(20);
+
+    @include moreThan($mobileXs) {
+      border-bottom: 1px solid color(text-background_body);
+    }
+
+    @include lessThan($mobileXs) {
+      flex-direction: column;
+    }
+
+    .btn {
+      @extend %fs-16;
+
+      max-width: initial;
+      position: relative;
+      color: color(text-background_body);
+      font-weight: bold;
+
+      @include moreThan($mobileXs) {
+        padding: rem(9) rem(20) rem(24) rem(20);
+      }
+
+      &--active {
+        color: color(text-background_body);
+        overflow: visible;
+
+        &:before {
+          content: none;
+        }
+
+        &:after {
+          @include horizontalCenter();
+
+          content: "";
+          position: absolute;
+          bottom: rem(-10);
+          z-index: 3;
+          border-radius: 50%;
+          width: rem(18);
+          height: rem(18);
+          background-color: color(text-background_body);
+
+          @include lessThan($mobileXs) {
+            content: none;
+          }
+        }
+      }
+    }
+  }
+}

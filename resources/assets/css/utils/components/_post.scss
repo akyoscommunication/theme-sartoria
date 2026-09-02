@@ -1,0 +1,89 @@
+.c-post {
+  @include flex(column, nowrap, start, stretch);
+
+  gap: rem(20);
+  position: relative;
+
+  &__permalink {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &-image {
+    .c-image {
+      @include borderAccent('top-right', 90px);
+
+      height: 100%;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.001);
+        transition: transform 0.6s $cubic-transition;
+      }
+    }
+  }
+
+  &-content {
+    @include flex(column, nowrap, start, start);
+
+    gap: rem(12);
+
+    &-header {
+      @include flex(row, nowrap, space-between, center);
+
+      .c-title {
+        @extend %fs-26;
+
+        font-weight: 500;
+      }
+
+      &__date {
+        @extend %fs-13;
+      }
+    }
+
+    &-terms {
+      @include flex(row, wrap, start, start);
+
+      gap: rem(8);
+    }
+
+    &__category {
+      @extend %fs-13;
+
+      background-color: color(primary, 0.1);
+      width: fit-content;
+      font-weight: 400;
+      padding: rem(2) rem(8) !important;
+
+      &:hover {
+        color: color(secondary) !important;
+      }
+    }
+
+    &-body {
+      &__excerpt {
+        @extend %fs-13;
+      }
+    }
+
+    .btn {
+      border-color: color(text-background_body);
+    }
+  }
+
+  &:hover {
+    .c-post {
+      &-image {
+        .c-image {
+          img {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+  }
+}

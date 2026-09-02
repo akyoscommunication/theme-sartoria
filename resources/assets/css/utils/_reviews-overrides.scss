@@ -1,0 +1,58 @@
+.s-reviews {
+  padding: clamp-calc(40px, 90px) 0;
+
+  &__header {
+    text-align: center;
+  }
+
+  > .container > .c-title,
+  &__header > .c-title {
+    @extend %fs-33;
+
+    font-weight: 700;
+    margin-inline: auto;
+
+    &::after {
+      @include horizontalCenter();
+    }
+  }
+
+  &__text {
+    text-align: center;
+    margin-top: rem(30);
+  }
+
+  &__aggregate {
+    justify-content: center;
+  }
+
+  &-list {
+    .slider--reviews {
+      .swiper-buttons {
+        @include flex(row, nowrap, end, center);
+
+        gap: rem(32);
+        margin-top: rem(36);
+
+        svg {
+          color: color(primary);
+        }
+      }
+
+      .s-reviews-item {
+        background-color: color(secondary);
+        color: color(text-secondary);
+      }
+    }
+  }
+
+  .slider--reviews {
+    .swiper-slide:nth-child(3n + 1) .s-reviews-item {
+      @include borderAccent('top-right', 90px);
+    }
+
+    .swiper-slide:nth-child(3n + 2) .s-reviews-item {
+      @include borderAccent('bottom-left', 90px);
+    }
+  }
+}

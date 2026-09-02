@@ -1,0 +1,8 @@
+.s-title-text {
+  @include flex(column,nowrap,start,start);
+
+  &.center {
+    align-items: center;
+    text-align: center;
+  }
+}
